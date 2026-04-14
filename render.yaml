@@ -1,0 +1,14 @@
+# Render Blueprint — deploy API + bundled static UI in one Web Service.
+# Dashboard: New → Blueprint → connect this repo, or attach this file to an existing service.
+#
+# After deploy, set your Vercel (or other) frontend build env:
+#   VITE_API_BASE=https://<this-service>.onrender.com
+services:
+  - type: web
+    name: flight-cheapest-tool
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health

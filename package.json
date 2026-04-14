@@ -1,0 +1,21 @@
+{
+  "name": "flight-cheapest-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cheapest flight route finder — multi-leg, nearby airports, risk scoring",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client",
+    "start": "npm run start -w server"
+  },
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
